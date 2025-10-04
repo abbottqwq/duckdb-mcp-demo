@@ -1,0 +1,8 @@
+order_id,customer,status,total,order_date
+1,Alice,shipped,120.50,2025-09-10
+2,Bob,processing,75.20,2025-09-11
+3,Charlie,cancelled,0.00,2025-09-11
+4,Alice,shipped,58.99,2025-09-12
+5,Dana,processing,199.99,2025-09-12
+6,Eve,shipped,15.49,2025-09-13
+7,Bob,shipped,55.00,2025-09-13

@@ -1,0 +1,60 @@
+[project]
+name = "duckdb-mcp-demo"
+version = "0.1.0"
+description = "DuckDB MCP demo with FastMCP server and LangChain integration"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=0.4.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.5.0",
+    "langchain>=0.1.0",
+    "langchain-google-genai>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "pytest>=8.4.2",
+    "duckdb>=1.4.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+# 1. Enable flake8-bugbear (`B`) rules, in addition to the defaults.
+select = ["E4", "E7", "E9", "F", "B"]
+
+# Skip linting for test modules, but still allow them to be formatted.
+exclude = ["tests"]
+
+# 2. Avoid enforcing line-length violations (`E501`)
+ignore = ["E501"]
+
+# 3. Avoid trying to fix flake8-bugbear (`B`) violations.
+unfixable = ["B"]
+
+# 4. Ignore `E402` (import violations) in all `__init__.py` files, and in selected subdirectories.
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402"]
+"**/{tests,docs,tools}/*" = ["E402"]
+
+[tool.ruff.format]
+
+quote-style = "double"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+    "ruff>=0.13.3",
+]
